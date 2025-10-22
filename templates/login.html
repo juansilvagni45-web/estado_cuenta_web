@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<article>
+  <h2>Ingresá para ver tu estado de cuenta</h2>
+  <form method="post">
+    <label>Identificador
+      <input type="text" name="identificador" placeholder="CI / Nombre / NIC / Código" required>
+    </label>
+    <label>PIN
+      <input type="password" name="pin" placeholder="PIN" required>
+    </label>
+    <button type="submit">Ingresar</button>
+  </form>
+</article>
+{% endblock %}

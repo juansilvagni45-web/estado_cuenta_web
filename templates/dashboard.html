@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<article>
+  <h2>Estado de cuenta</h2>
+  {% if estados|length == 0 %}
+    <p>No hay estados de cuenta cargados.</p>
+  {% else %}
+  <table>
+    <thead><tr><th>Período</th><th>Saldo (Gs)</th><th>Vencimiento</th><th>PDF</th></tr></thead>
+    <tbody>
+      {% for e in estados %}
+      <tr>
+        <td>{{ e['periodo'] }}</td>
+        <td>{{ '{:,}'.format(e['saldo_actual']) }}</td>
+        <td>{{ e['vencimiento'] or '-' }}</td>
+        <td><a href="{{ url_for('download', estado_id=e['id']) }}">Descargar</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+</article>
+{% endblock %}
